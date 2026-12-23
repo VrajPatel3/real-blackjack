@@ -1,40 +1,30 @@
-# Graphical Blackjack (turtle)
-# Keys: click a chip = bet, C = clear bet, SPACE = deal, H = hit, S = stand,
-#       D = double down, Y = take insurance, N = no insurance / next hand
-
 import turtle
 from blackjack import build_deck, deal_card, hand_value, decide_winner, is_blackjack
 SYMBOLS = {"hearts": "♥", "diamonds": "♦", "clubs": "♣", "spades": "♠"}
 
-# ---------- Window ----------
 screen = turtle.Screen()
 screen.setup(900, 600)
 screen.bgcolor("darkgreen")
 screen.title("Blackjack")
 screen.tracer(0)
 
-# ---------- The pen that draws everything ----------
 pen = turtle.Turtle()
 pen.hideturtle()
 pen.penup()
 pen.speed(0)
 
-# ---------- Sizes and positions ----------
 CARD_W = 80
 CARD_H = 110
 CHIP_R = 25
 CARD_GAP = 90
-DEALER_Y = 70   # bottom edge of the dealer's cards
-PLAYER_Y = -160  # bottom edge of the player's cards
-CHIP_Y = -235    # height of the chip row
+DEALER_Y = 70
+PLAYER_Y = -160
+CHIP_Y = -235
 CHIP_SPACING = 70
 
-# ---------- Chips we offer ----------
 CHIP_VALUES = [5, 10, 20, 30, 40, 50]
 CHIP_COLORS = {5: "red", 10: "blue", 20: "orange", 30: "purple", 40: "black", 50: "gold"}
 
-# Draws a rounded rectangle with its bottom-left corner at (x, y).
-# Used for the table, every card, and every card back.
 def draw_rounded_rect(x, y, w, h, r, outline, fill):
     pen.goto(x + r, y)
     pen.setheading(0)
@@ -47,7 +37,6 @@ def draw_rounded_rect(x, y, w, h, r, outline, fill):
     pen.end_fill()
     pen.penup()
 
-# Draws the green table with a brown border and the DEALER / PLAYER labels.
 def draw_table():
     draw_rounded_rect(-420, -270, 840, 540, 30, "saddlebrown", "forestgreen")
     pen.color("white")
@@ -56,7 +45,6 @@ def draw_table():
     pen.goto(-390, -250)
     pen.write("PLAYER", font=("Arial", 16, "bold"))
 
-# Draws one card at (x, y). If face_up is False it draws a blue card back instead.
 def draw_card(x, y, card, face_up=True):
     if not face_up:
         draw_rounded_rect(x, y, CARD_W, CARD_H, 10, "black", "navy")
@@ -79,7 +67,6 @@ def draw_card(x, y, card, face_up=True):
     pen.goto(x + CARD_W / 2, y + CARD_H / 2 - 18)
     pen.write(symbol, align="center", font=("Arial", 32, "normal"))
 
-# Draws a whole hand centered on the screen. hide_second=True turns the 2nd card face down.
 def draw_hand(hand, y, hide_second=False):
     hand_width = (len(hand) - 1) * CARD_GAP + CARD_W
     x = -hand_width / 2
@@ -90,12 +77,9 @@ def draw_hand(hand, y, hide_second=False):
             draw_card(x, y, hand[i])
         x = x + CARD_GAP
 
-# Returns the x position (center) of chip number i. Used for drawing AND for click detection.
 def chip_x(i):
     return -175 + i * CHIP_SPACING
 
-
-# Draws one round chip with its dollar amount, centered at (x, y).
 def draw_chip(x, y, value):
     color = CHIP_COLORS[value]
 
@@ -120,12 +104,10 @@ def draw_chip(x, y, value):
     pen.write("$" + str(value), align="center", font=("Arial", 12, "bold"))
 
 
-# Draws all six betting chips in a row.
 def draw_chips():
     for i in range(len(CHIP_VALUES)):
         draw_chip(chip_x(i), CHIP_Y, CHIP_VALUES[i])
 
-# Writes the player's total, chips, bet, the message, and the dealer's total (when the hand is done).
 def draw_info():
     pen.color("white")
 
@@ -146,9 +128,6 @@ def draw_info():
         pen.goto(-390, 180)
         pen.write("Dealer: " + str(hand_value(dealer)), font=("Arial", 14, "bold"))
 
-
-# Clears everything and redraws the whole screen from the current variables.
-# Called after every change.
 def draw_screen():
     pen.clear()
     draw_table()
@@ -158,8 +137,6 @@ def draw_screen():
     draw_info()
     screen.update()
 
-
-# Runs when the mouse is clicked. If a chip was clicked (and we are betting), add it to the bet.
 def on_click(x, y):
     global bet
     if state != "betting":
@@ -173,8 +150,6 @@ def on_click(x, y):
                 bet = bet + value
             draw_screen()
 
-
-# C key: set the bet back to 0 (only while betting).
 def clear_bet():
     global bet
     if state != "betting":
@@ -182,18 +157,12 @@ def clear_bet():
     bet = 0
     draw_screen()
 
-
-# Returns how many chips the insurance bet wins (+) or loses (-).
-# Dealer has Blackjack: win 2 to 1. Otherwise: lose the insurance bet.
 def insurance_result(amount, dealer_has_blackjack):
     if dealer_has_blackjack:
         return amount * 2
     else:
         return -amount
 
-
-# SPACE key: starts a hand. Makes a fresh deck, deals 2 cards each,
-# then offers insurance if the dealer shows an Ace, otherwise starts the hand.
 def deal():
     global deck, player, dealer, state, message, insurance
     if state != "betting" or bet == 0:
@@ -214,8 +183,6 @@ def deal():
     else:
         start_play()
 
-
-# Y key: take insurance (half of the bet), then continue the hand.
 def take_insurance():
     global insurance
     if state != "insurance":
@@ -223,16 +190,12 @@ def take_insurance():
     insurance = bet // 2
     start_play()
 
-
-# N key has two jobs: "no insurance" during the insurance question, "next hand" after a hand.
 def press_n():
     if state == "insurance":
         start_play()
     elif state == "done":
         next_hand()
 
-
-# Settles insurance, checks for natural Blackjacks, otherwise lets the player hit / stand / double.
 def start_play():
     global state, message, chips
     dealer_bj = is_blackjack(dealer)
@@ -252,8 +215,6 @@ def start_play():
             message = "No dealer Blackjack - insurance lost.   " + message
         draw_screen()
 
-
-# Ends the hand: adds the chips won (+) or lost (-), shows the message, switches to "done".
 def end_round(result, text, change):
     global chips, state, message
     chips = chips + change
@@ -264,8 +225,6 @@ def end_round(result, text, change):
         message = text + "  Press N for the next hand"
     draw_screen()
 
-
-# H key: give the player one more card. Bust ends the hand; 21 stands automatically.
 def hit():
     if state != "playing":
         return
@@ -277,8 +236,6 @@ def hit():
     else:
         draw_screen()
 
-
-# S key: the dealer plays (hits until 17 or more), then we decide who won.
 def stand():
     if state != "playing":
         return
@@ -292,9 +249,6 @@ def stand():
     else:
         end_round("push", "Push - it's a tie.", 0)
 
-
-# D key: only on the first two cards and only if the player can afford it.
-# Doubles the bet, gives exactly one more card, then the player must stand.
 def double_down():
     global bet, message
     if state != "playing" or len(player) != 2:
@@ -310,8 +264,6 @@ def double_down():
     else:
         stand()
 
-
-# N key after a hand: clear the hands and the bet and go back to betting.
 def next_hand():
     global player, dealer, bet, state, message
     if state != "done" or chips == 0:
@@ -323,8 +275,6 @@ def next_hand():
     message = "Click chips to bet, then press SPACE to deal"
     draw_screen()
 
-
-# ---------- Starting values of the game ----------
 chips = 100
 bet = 0
 insurance = 0
@@ -336,7 +286,6 @@ dealer = []
 
 draw_screen()
 
-# ---------- Connect clicks and keys to functions ----------
 screen.onclick(on_click)
 screen.onkey(clear_bet, "c")
 screen.onkey(deal, "space")
