@@ -1,3 +1,4 @@
+<img width="889" height="589" alt="blackjack_betting" src="https://github.com/user-attachments/assets/214ecd93-9f20-45ce-b46f-90b35eadeddd" />
 # Graphical Blackjack
 
 A casino-style Blackjack game built with Python and turtle graphics.
