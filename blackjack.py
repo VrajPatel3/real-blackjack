@@ -24,7 +24,7 @@ def build_deck():
 
 def card_value(card):
     rank = card[0]
-    if rank in ("J", "Q", "K"):       # capital J (the old code had a small j)
+    if rank in ("J", "Q", "K"):
         return 10
     elif rank == "A":
         return 11
@@ -35,16 +35,16 @@ def card_value(card):
 def hand_value(hand):
     total = 0
     aces = 0
-    for card in hand:                 # ONE loop: add the value and count aces
+    for card in hand:
         total = total + card_value(card)
         if card[0] == "A":
             aces = aces + 1
 
-    while total > 21 and aces > 0:    # AFTER the loop, fix the aces
+    while total > 21 and aces > 0:
         total = total - 10
         aces = aces - 1
 
-    return total                      # return the real total (not 0)
+    return total
 
 def deal_card(deck, hand):
     card = deck.pop()
@@ -80,16 +80,6 @@ def player_turn(deck, hand):
             print("Please type h or s.")
     return hand_value(hand)
 
-
-# ------------------------------------------------------------------------------
-# PART 6: THE DEALER'S TURN                                       (run PART = 6)
-# ------------------------------------------------------------------------------
-# WHAT YOU'RE LEARNING:
-#   - A while loop whose test is a rule, not a question: no input() at all.
-#   - Reusing your own functions: deal_card, show_hand, hand_value.
-#
-# Hit while the total is under 17, showing the hand after each hit.
-# Return the final total.
 
 def dealer_turn(deck, hand):
     while hand_value(hand) < 17:
@@ -132,7 +122,6 @@ def get_bet(chips):
 
 def is_blackjack(hand):
     return len(hand) == 2 and hand_value(hand) == 21
-
 
 
 def play_round(chips):
@@ -324,7 +313,6 @@ def check_part6():
 
 
 def quiet_dealer(deck, hand):
-    # dealer_turn prints every hit; 200 of them would bury the check line.
     import builtins
     real_print = builtins.print
     builtins.print = lambda *args, **kwargs: None
