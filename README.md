@@ -2,7 +2,7 @@
 
 A casino-style Blackjack game built with Python and turtle graphics.
 
-![Playing a hand](<img width="889" height="589" alt="blackjack_playing" src="https://github.com/user-attachments/assets/eab1bab4-51e0-4645-888e-9d81fc5b60d1" />
+!<img width="889" height="589" alt="blackjack_playing" src="https://github.com/user-attachments/assets/eab1bab4-51e0-4645-888e-9d81fc5b60d1" />
 )
 
 ## Features
