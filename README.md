@@ -1,17 +1,34 @@
 # Graphical Blackjack
 
-A graphical version of the card game Blackjack, built with Python.
+A casino-style Blackjack game built with Python and turtle graphics.
+
+![Playing a hand](blackjack_playing.png)
 
 ## Features
-- Graphical game interface
-- Blackjack game logic
-- Player interaction and gameplay controls
+- Clickable betting chips from $5 to $50, starting with $100
+- Hit, stand and double down
+- Insurance when the dealer shows an Ace
+- Blackjack pays 3 to 2
+- Dealer draws until 17 or higher
 
-## How to play
-Try to get a hand closer to 21 than the dealer's without going over.
+## Controls
+| Key | Action |
+|---|---|
+| Click a chip | Add to bet |
+| C | Clear bet |
+| Space | Deal |
+| H / S / D | Hit / Stand / Double down |
+| Y / N | Take or decline insurance |
+| N | Next hand |
 
 ## How to run
-python real_blackjack.py
+```
+python Real_Blackjack.py
+```
+
+## Screenshots
+![Betting](blackjack_betting.png)
+![Result](blackjack_win.png)
 
 ## Author
 Vraj Patel, Computer Science student at Penn State
